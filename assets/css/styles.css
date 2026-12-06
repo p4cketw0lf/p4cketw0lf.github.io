@@ -80,6 +80,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -352,6 +353,7 @@ code,
 
 .section {
   padding: 56px 0;
+  scroll-margin-top: calc(var(--nav-height) + 20px);
 }
 
 .section-header {
