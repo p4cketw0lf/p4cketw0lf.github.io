@@ -30,7 +30,7 @@ window.SITE_PROJECTS = [
     signed: "Apple Signed & Notarized",
     privacy: "100% Local · Zero Tracking",
     icon: "assets/images/foliorun-icon.png",
-    previewImage: "assets/images/screenshots/foliorun-organize.jpg",
+    previewImage: "assets/images/screenshots/foliorun-organize.png",
     pageUrl: "apps/foliorun/",
     repo: "p4cketw0lf/FolioRun",
     repoUrl: "https://github.com/p4cketw0lf/FolioRun",
