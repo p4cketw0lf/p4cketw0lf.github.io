@@ -911,11 +911,6 @@ code,
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-lg);
   background: #14161a;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.spotlight-shot:hover {
-  transform: translateY(-2px);
 }
 
 .spotlight-shot img {
@@ -938,11 +933,6 @@ code,
   width: 100%;
   height: auto;
   display: block;
-  transition: transform 0.2s ease;
-}
-
-.shot-frame:hover img {
-  transform: scale(1.008);
 }
 
 .shot-caption {
