@@ -21,7 +21,7 @@ window.SITE_PROJECTS = [
     name: "FolioRun",
     tagline: "Automatic, safe folder organization for macOS.",
     summary:
-      "Organize Downloads, Desktop, Documents, or any custom folder by file type—either as a one-time cleanup or on a recurring schedule—with Dry Run previews, Always Ignore rules, a menu bar companion, and one-click Undo.",
+      "Organize Downloads, Desktop, Documents, or any custom folder by file type, either as a one-time cleanup or on a recurring schedule, with Dry Run previews, Always Ignore rules, a menu bar companion, and one-click Undo.",
     category: "Productivity · File Management",
     platform: "macOS 14+",
     stack: "Swift · SwiftUI",
