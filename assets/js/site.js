@@ -59,30 +59,34 @@
   });
 
   function renderHomeCatalog() {
-    const spotlightEl = document.getElementById("featured-spotlight");
+    const spotlightListEl = document.getElementById("featured-list");
     const gridEl = document.getElementById("apps-grid");
-    if (!spotlightEl && !gridEl) return;
+    if (!spotlightListEl && !gridEl) return;
 
     const projects = window.SITE_PROJECTS || [];
-    const featured = projects.find((p) => p.featured) || projects[0];
+    const featuredApps = projects.filter((p) => p.featured);
+    const otherApps = projects.filter((p) => !p.featured);
 
-    if (spotlightEl && featured) {
-      spotlightEl.innerHTML = `
+    if (spotlightListEl && featuredApps.length) {
+      spotlightListEl.innerHTML = featuredApps
+        .map(
+          (app) => `
+      <article class="spotlight-card">
         <div>
           <div class="app-identity">
-            <img class="app-icon-lg" src="${featured.icon}" alt="${featured.name} app icon" />
+            <img class="app-icon-lg" src="${app.icon}" alt="${app.name} app icon" />
             <div>
-              <h3 class="app-title">${featured.name}</h3>
+              <h3 class="app-title">${app.name}</h3>
               <div class="app-meta-row">
-                <span class="pill pill-accent" data-release-version="${featured.repo}">${featured.version}</span>
-                <span class="pill">${featured.platform}</span>
-                <span class="pill pill-mint">${featured.signed}</span>
+                <span class="pill pill-accent" data-release-version="${app.repo}">${app.version}</span>
+                <span class="pill">${app.platform}</span>
+                <span class="pill pill-mint">${app.signed}</span>
               </div>
             </div>
           </div>
-          <p class="app-summary">${featured.summary}</p>
+          <p class="app-summary">${app.summary}</p>
           <ul class="checklist">
-            ${featured.highlights
+            ${app.highlights
               .map(
                 (item) => `
               <li>
@@ -95,33 +99,33 @@
               .join("")}
           </ul>
           <div class="spotlight-actions">
-            <a class="btn btn-primary" href="${featured.pageUrl}">
-              Explore ${featured.name}
+            <a class="btn btn-primary" href="${app.pageUrl}">
+              Explore ${app.name}
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a class="btn btn-secondary" href="${featured.dmgUrl}" data-release-dmg="${featured.repo}">
+            <a class="btn btn-secondary" href="${app.dmgUrl}" data-release-dmg="${app.repo}">
               Download DMG
             </a>
-            <a class="btn btn-secondary" href="${featured.repoUrl}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-secondary" href="${app.repoUrl}" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
           </div>
         </div>
-        <a class="spotlight-shot" href="${featured.pageUrl}" aria-label="View ${featured.name} screenshots and details">
-          <img src="${featured.previewImage || featured.icon}" alt="${featured.name} macOS app interface screenshot" />
+        <a class="spotlight-shot" href="${app.pageUrl}" aria-label="View ${app.name} screenshots and details">
+          <img src="${app.previewImage || app.icon}" alt="${app.name} macOS app interface screenshot" />
         </a>
-      `;
+      </article>`
+        )
+        .join("");
     }
 
-    // If more than 1 project exists in data/projects.js, populate the additional apps grid
     if (gridEl) {
-      const others = projects.filter((p) => p !== featured);
       const section = document.getElementById("more-apps-section");
-      if (others.length === 0) {
+      if (otherApps.length === 0) {
         if (section) section.style.display = "none";
       } else {
         if (section) section.style.display = "";
-        gridEl.innerHTML = others
+        gridEl.innerHTML = otherApps
           .map(
             (app) => `
           <a class="card" href="${app.pageUrl}">

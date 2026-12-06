@@ -4,7 +4,7 @@
  * To add a new app later:
  * 1. Add a new object to SITE_PROJECTS below.
  * 2. Place its icon in assets/images/<slug>-icon.png.
- * 3. Create apps/<slug>/index.html (you can duplicate apps/foliorun/index.html as a starting point).
+ * 3. Create apps/<slug>/index.html (you can duplicate an existing app page as a starting point).
  */
 
 window.SITE_CONFIG = {
@@ -43,6 +43,35 @@ window.SITE_PROJECTS = [
       "Dry Run preview before a single file moves",
       "One-time runs or native LaunchAgent schedules",
       "Full move history with instant one-click Undo",
+    ],
+  },
+  {
+    id: "echohop",
+    name: "EchoHop",
+    tagline: "Continuous multi-target ping monitoring and visual traceroute for macOS.",
+    summary:
+      "A native macOS network diagnostics app built with Swift and SwiftUI. Monitor multiple hosts with live sparklines, interactive Swift Charts latency telemetry, packet logs, and hop-by-hop visual traceroute mapping without root privileges.",
+    category: "Utilities · Network Diagnostics",
+    platform: "macOS 14+ · Apple Silicon",
+    stack: "Swift · SwiftUI",
+    version: "v1.0.0",
+    downloadSize: "2.6 MB",
+    signed: "Apple Signed & Notarized",
+    privacy: "Unprivileged ICMP · Zero Tracking",
+    icon: "assets/images/echohop-icon.png",
+    previewImage: "assets/images/screenshots/echohop-main.png",
+    pageUrl: "apps/echohop/",
+    repo: "p4cketw0lf/EchoHop",
+    repoUrl: "https://github.com/p4cketw0lf/EchoHop",
+    releaseUrl: "https://github.com/p4cketw0lf/EchoHop/releases/latest",
+    dmgUrl: "https://github.com/p4cketw0lf/EchoHop/releases/download/v1.0.0/EchoHop-1.0.0-arm64.dmg",
+    featured: true,
+    status: "available",
+    highlights: [
+      "Native unprivileged ICMPv4 & ICMPv6 engine (no root required)",
+      "Multi-target ping monitor with live sparklines & jitter metrics",
+      "Interactive Swift Charts latency graphs (1m to 24h) & CSV/JSON export",
+      "Visual traceroute with GeoIP/ASN enrichment & MapKit route map",
     ],
   },
 ];

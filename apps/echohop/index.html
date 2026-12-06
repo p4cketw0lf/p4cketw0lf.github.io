@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoHop | Native macOS Network Diagnostics</title>
+    <meta
+      name="description"
+      content="EchoHop is a native macOS SwiftUI network diagnostics app for continuous multi-target ping monitoring, Swift Charts latency telemetry, and visual traceroute mapping without root privileges."
+    />
+    <link rel="icon" type="image/png" href="../../assets/images/echohop-icon.png" />
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">p4</span>
+          <span>p4cketw0lf</span>
+          <span class="brand-sep">/</span>
+          <span>EchoHop</span>
+        </a>
+
+        <nav class="nav-links" aria-label="EchoHop navigation">
+          <a class="nav-link" href="#preview">Preview</a>
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#install">Install</a>
+          <a class="nav-link" href="#privacy">Privacy</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle color theme"
+          ></button>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://github.com/p4cketw0lf/EchoHop/releases/download/v1.0.0/EchoHop-1.0.0-arm64.dmg"
+            data-release-dmg="p4cketw0lf/EchoHop"
+          >
+            Download DMG
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- App Hero -->
+      <section class="app-hero">
+        <div class="container">
+          <div class="app-hero-inner">
+            <img
+              class="app-hero-icon"
+              src="../../assets/images/echohop-icon.png"
+              alt="EchoHop macOS app icon"
+            />
+            <h1>EchoHop</h1>
+            <p class="app-hero-sub">
+              Continuous multi-target ping monitoring and visual traceroute
+              mapping for macOS, powered by a native unprivileged ICMP engine
+              and Swift Charts telemetry.
+            </p>
+
+            <div class="app-hero-cta">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/p4cketw0lf/EchoHop/releases/download/v1.0.0/EchoHop-1.0.0-arm64.dmg"
+                data-release-dmg="p4cketw0lf/EchoHop"
+              >
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download EchoHop
+                <span data-release-version="p4cketw0lf/EchoHop">v1.0.0</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/p4cketw0lf/EchoHop"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/p4cketw0lf/EchoHop/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Release Notes
+              </a>
+            </div>
+
+            <div class="trust-strip">
+              <span class="pill">macOS 14+ · Apple Silicon</span>
+              <span class="pill">Native SwiftUI</span>
+              <span class="pill pill-mint">Apple Signed &amp; Notarized</span>
+              <span class="pill">MIT Open Source</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Screenshot -->
+      <section id="preview" class="section" style="padding-top: 12px;">
+        <div class="container">
+          <div class="showcase-window">
+            <div class="showcase-toolbar">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </span>
+                <strong style="font-size: 13px;">EchoHop.app</strong>
+              </div>
+
+              <span class="pill" style="font-size: 11.5px; padding: 3px 9px;">
+                Ping Monitor &amp; Telemetry Cockpit
+              </span>
+            </div>
+
+            <div class="showcase-stage">
+              <div
+                class="shot-frame"
+                data-lightbox="../../assets/images/screenshots/echohop-main.png"
+                data-caption="EchoHop Ping Monitor: Track multiple targets with live sidebar sparklines, Current/Min/Avg/Max/Jitter/Packet Loss cards, Swift Charts latency graphs, and a filterable packet log."
+              >
+                <img
+                  src="../../assets/images/screenshots/echohop-main.png"
+                  alt="EchoHop Ping Monitor showing live latency telemetry chart, metric cards, sidebar sparklines, and packet log"
+                />
+              </div>
+              <div class="shot-caption">
+                <span>
+                  <strong>Ping Monitor:</strong> Track multiple hosts simultaneously with live sparklines, latency telemetry charts, jitter &amp; packet-loss stats, and a real-time packet log.
+                </span>
+                <span class="shot-zoom-hint">Click image to enlarge</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">Capabilities</p>
+              <h2 class="section-title">Precision network telemetry, natively</h2>
+              <p class="section-sub">
+                Built from the ground up with Swift, SwiftUI, Swift Charts,
+                SwiftData, and MapKit for fast, reliable diagnostics.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <h3>Unprivileged ICMP Engine</h3>
+              <p>
+                Runs native ICMPv4 (<code>SOCK_DGRAM</code> +
+                <code>IPPROTO_ICMP</code>) and ICMPv6
+                (<code>IPPROTO_ICMPV6</code>) ping and traceroute probes without
+                requiring root privileges or helper daemons.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <h3>Multi-Target Ping Monitor</h3>
+              <p>
+                Monitor multiple hosts at once with live sidebar sparklines,
+                status indicators, and at-a-glance Current, Min, Average, Max,
+                Jitter, and Packet Loss readouts.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <h3>Interactive Swift Charts</h3>
+              <p>
+                Switch seamlessly across <code>1m</code>, <code>5m</code>,
+                <code>15m</code>, <code>1h</code>, <code>6h</code>, and
+                <code>24h</code> windows with automatic downsampling, hover
+                glass HUD, threshold guides, and packet-loss markers.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+              </div>
+              <h3>Visual Traceroute &amp; Map</h3>
+              <p>
+                On-demand hop-by-hop route discovery with TTL, IP, reverse DNS,
+                latency, and GeoIP/ASN enrichment paired with an interactive
+                <code>MapKit</code> route map and floating hop HUD.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <h3>History, Filters &amp; Export</h3>
+              <p>
+                Filter the live Packet Log to <strong>Drops &amp; Spikes Only</strong>,
+                keep persistent history locally with SwiftData, and export ping
+                or trace sessions to CSV and JSON anytime.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              </div>
+              <h3>Telemetry Cockpit UI</h3>
+              <p>
+                Designed specifically for macOS with System, Light, and Dark
+                appearance switching, crisp typography, and zero Electron
+                overhead.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install Steps -->
+      <section id="install" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">Get Started</p>
+              <h2 class="section-title">Install in seconds</h2>
+              <p class="section-sub">
+                Requires macOS 14 (Sonoma) or later on Apple Silicon
+                (<code>arm64</code>). Official releases are Developer ID signed,
+                notarized by Apple, and stapled for offline verification.
+              </p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="card">
+              <span class="step-num">1</span>
+              <h3>Download EchoHop DMG</h3>
+              <p>
+                Grab the latest notarized release from
+                <a
+                  href="https://github.com/p4cketw0lf/EchoHop/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: var(--accent); font-weight: 600;"
+                  >GitHub Releases</a
+                >
+                (~2.6 MB, with SHA-256 checksums included).
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="step-num">2</span>
+              <h3>Drag to Applications</h3>
+              <p>
+                Open <code>EchoHop-1.0.0-arm64.dmg</code> and drag
+                <strong>EchoHop.app</strong> into your
+                <code>/Applications</code> folder.
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="step-num">3</span>
+              <h3>Start Monitoring</h3>
+              <p>
+                Launch EchoHop from <code>/Applications</code>, add your target
+                hosts or run a Visual Traceroute, with no admin password
+                required.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Section -->
+      <section id="privacy" class="section">
+        <div class="container">
+          <div class="privacy-box">
+            <div>
+              <p class="section-eyebrow">Privacy &amp; Transparency</p>
+              <h2 class="section-title" style="margin-bottom: 12px;">
+                Local diagnostics, zero tracking
+              </h2>
+              <p style="color: var(--text-secondary); margin: 0;">
+                EchoHop runs ping and traceroute probes directly from your Mac
+                and stores your monitoring history locally using SwiftData. It
+                includes no accounts, analytics SDKs, or telemetry.
+              </p>
+            </div>
+
+            <ul class="checklist" style="margin: 0;">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  No root privileges or background privileged daemons required.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Ping samples and saved traceroutes are stored strictly on your
+                  Mac via SwiftData.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Visual Traceroute queries <code>ipwho.is</code> only for
+                  public hop IP addresses to display GeoIP and ASN metadata.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Open source under the MIT License so you can inspect or build
+                  from source anytime.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">FAQ</p>
+              <h2 class="section-title">Common questions</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does EchoHop require sudo or administrator privileges?</summary>
+              <div class="faq-body">
+                No. EchoHop uses macOS unprivileged ICMP datagram sockets
+                (<code>SOCK_DGRAM</code> with <code>IPPROTO_ICMP</code> and
+                <code>IPPROTO_ICMPV6</code>) so both continuous ping monitoring
+                and traceroute run safely as a standard user.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which Macs are supported?</summary>
+              <div class="faq-body">
+                The pre-built signed release targets Apple Silicon Macs
+                (<code>arm64</code>) running macOS 14.0 (Sonoma) or later. You
+                can also build directly from source in Xcode 15+.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I export my ping logs or traceroute results?</summary>
+              <div class="faq-body">
+                Yes. Use the <strong>Export</strong> menu in the toolbar to save
+                your monitoring data in CSV or JSON format for sharing or
+                further analysis.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How does Visual Traceroute map hop locations?</summary>
+              <div class="faq-body">
+                EchoHop resolves reverse DNS for each hop and enriches public
+                hop IP addresses with GeoIP coordinates and ASN details via
+                <code>ipwho.is</code>, then plots the route on an interactive
+                MapKit map.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <span>© <span id="footer-year">2026</span> p4cketw0lf · EchoHop</span>
+          <div style="font-size: 12px; margin-top: 4px; opacity: 0.8;">
+            Apple, Mac, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries.
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="../../">All Apps</a>
+          <a href="../foliorun/">FolioRun</a>
+          <a
+            href="https://github.com/p4cketw0lf/EchoHop"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Repo</a
+          >
+          <a
+            href="https://github.com/p4cketw0lf/EchoHop/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Releases</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../data/projects.js"></script>
+    <script src="../../assets/js/site.js"></script>
+  </body>
+</html>
