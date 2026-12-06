@@ -22,6 +22,7 @@
         </a>
 
         <nav class="nav-links" aria-label="Content Caching Inspector navigation">
+          <a class="nav-link" href="#preview">Preview</a>
           <a class="nav-link" href="#features">Features</a>
           <a class="nav-link" href="#install">Install</a>
           <a class="nav-link" href="#privacy">Privacy</a>
@@ -115,8 +116,91 @@
         </div>
       </section>
 
+      <!-- App Screenshots -->
+      <section id="preview" class="section" style="padding-top: 12px;">
+        <div class="container">
+          <div class="showcase-window">
+            <div class="showcase-toolbar">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </span>
+                <strong style="font-size: 13px;">CacheServerInspector.app</strong>
+              </div>
+
+              <div class="showcase-tabs" role="tablist" aria-label="Content Caching Inspector views">
+                <button
+                  class="showcase-tab active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-tab="overview"
+                >
+                  Overview
+                </button>
+                <button
+                  class="showcase-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-tab="analytics"
+                >
+                  Analytics
+                </button>
+              </div>
+
+              <span class="pill" style="font-size: 11.5px; padding: 3px 9px;">
+                macOS Screenshots
+              </span>
+            </div>
+
+            <div class="showcase-stage">
+              <div id="panel-overview" class="tab-panel active" role="tabpanel">
+                <div
+                  class="shot-frame"
+                  data-lightbox="../../assets/images/screenshots/cacheinspector-overview.png"
+                  data-caption="Overview: Live AssetCache status, 30-day hit rate, lifetime served totals, storage breakdown donut chart, and active service configuration."
+                >
+                  <img
+                    src="../../assets/images/screenshots/cacheinspector-overview.png"
+                    alt="Content Caching Inspector Overview dashboard showing live AssetCache status, storage breakdown donut chart, and service configuration"
+                  />
+                </div>
+                <div class="shot-caption">
+                  <span>
+                    <strong>Overview:</strong> Live <code>AssetCache</code> status, cache usage vs. limit, category storage breakdown donut chart, and active service configuration.
+                  </span>
+                  <span class="shot-zoom-hint">Click image to enlarge</span>
+                </div>
+              </div>
+
+              <div id="panel-analytics" class="tab-panel" role="tabpanel">
+                <div
+                  class="shot-frame"
+                  data-lightbox="../../assets/images/screenshots/cacheinspector-analytics.png"
+                  data-caption="Analytics: Swift Charts visualizations of Cache vs. Origin bandwidth and client request volume over 24 Hours, 7 Days, and 30 Days from Metrics.db."
+                >
+                  <img
+                    src="../../assets/images/screenshots/cacheinspector-analytics.png"
+                    alt="Content Caching Inspector Bandwidth and Cache Analytics view showing Cache vs Origin bar chart and client request volume line chart"
+                  />
+                </div>
+                <div class="shot-caption">
+                  <span>
+                    <strong>Bandwidth &amp; Cache Analytics:</strong> Historical Cache vs. Origin transfers and client request volume over 24 Hours, 7 Days, and 30 Days from <code>Metrics.db</code>.
+                  </span>
+                  <span class="shot-zoom-hint">Click image to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Features Grid -->
-      <section id="features" class="section" style="padding-top: 24px;">
+      <section id="features" class="section">
         <div class="container">
           <div class="section-header">
             <div>

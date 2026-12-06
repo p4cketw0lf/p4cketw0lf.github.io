@@ -88,7 +88,7 @@ window.SITE_PROJECTS = [
     signed: "Apple Signed & Notarized",
     privacy: "Read-Only · Zero Tracking",
     icon: "assets/images/cache-inspector-icon.png",
-    previewImage: null,
+    previewImage: "assets/images/screenshots/cacheinspector-overview.png",
     pageUrl: "apps/cache-inspector/",
     repo: "p4cketw0lf/CacheServerInspector",
     repoUrl: "https://github.com/p4cketw0lf/CacheServerInspector",
