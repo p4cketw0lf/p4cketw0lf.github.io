@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Caching Inspector | Native macOS AssetCache Monitor</title>
+    <meta
+      name="description"
+      content="Content Caching Inspector is a native macOS SwiftUI app that monitors Apple's Content Caching (AssetCache) service, visualizes bandwidth metrics with Swift Charts, and safely inspects cached apps and OS updates."
+    />
+    <link rel="icon" type="image/png" href="../../assets/images/cache-inspector-icon.png" />
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">p4</span>
+          <span>p4cketw0lf</span>
+          <span class="brand-sep">/</span>
+          <span>Content Caching Inspector</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Content Caching Inspector navigation">
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#install">Install</a>
+          <a class="nav-link" href="#privacy">Privacy</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle color theme"
+          ></button>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://github.com/p4cketw0lf/CacheServerInspector/releases/download/v1.0.0/CacheServerInspector-1.0.0.dmg"
+            data-release-dmg="p4cketw0lf/CacheServerInspector"
+          >
+            Download DMG
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- App Hero -->
+      <section class="app-hero">
+        <div class="container">
+          <div class="app-hero-inner">
+            <img
+              class="app-hero-icon"
+              src="../../assets/images/cache-inspector-icon.png"
+              alt="Content Caching Inspector macOS app icon"
+            />
+            <h1>Content Caching Inspector</h1>
+            <p class="app-hero-sub">
+              Monitor Apple's macOS Content Caching (<code>AssetCache</code>)
+              service, visualize bandwidth and hit-rate trends with Swift
+              Charts, and safely inspect cached App Store apps, OS updates, and
+              system assets directly from disk.
+            </p>
+
+            <div class="app-hero-cta">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/p4cketw0lf/CacheServerInspector/releases/download/v1.0.0/CacheServerInspector-1.0.0.dmg"
+                data-release-dmg="p4cketw0lf/CacheServerInspector"
+              >
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download Inspector
+                <span data-release-version="p4cketw0lf/CacheServerInspector">v1.0.0</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/p4cketw0lf/CacheServerInspector"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/p4cketw0lf/CacheServerInspector/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Release Notes
+              </a>
+            </div>
+
+            <div class="trust-strip">
+              <span class="pill">macOS 14+ · Universal Binary</span>
+              <span class="pill">Native SwiftUI</span>
+              <span class="pill pill-mint">Apple Signed &amp; Notarized</span>
+              <span class="pill">Read-Only &amp; Safe</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <section id="features" class="section" style="padding-top: 24px;">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">Capabilities</p>
+              <h2 class="section-title">Full visibility into your local cache</h2>
+              <p class="section-sub">
+                Built natively with SwiftUI and Swift Charts to give Mac admins
+                and homelab owners clear insight without touching live Apple
+                databases.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10h-10z"/></svg>
+              </div>
+              <h3>Overview Dashboard</h3>
+              <p>
+                View live <code>AssetCache</code> service status, cache usage
+                vs. configured storage limit, category breakdown donut chart,
+                lifetime totals, and active service configuration.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h3>Cached Items Inventory</h3>
+              <p>
+                Search, filter, and sort cached App Store apps, OS updates,
+                system assets, and Aerials with official App Store icon/version
+                lookup, Apple OS catalog matching, and right-click Finder or
+                copy actions.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <h3>Bandwidth &amp; Cache Analytics</h3>
+              <p>
+                Visualize Cache vs. Origin (and Parent/Peer) bandwidth transfers
+                plus client request volume over 24 Hours, 7 Days, and 30 Days
+                directly from <code>Metrics.db</code>.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <h3>Safe &amp; Read-Only</h3>
+              <p>
+                Copies <code>.db</code>, <code>-wal</code>, and
+                <code>-shm</code> files to a temporary directory before querying
+                so live Apple databases are never locked. Reads ZIP/IPA central
+                directories and XAR <code>.pkg</code> headers without full
+                decompression.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>Optional Privileged Helper</h3>
+              <p>
+                Includes an optional read-only <code>SMAppService</code> helper
+                for Macs storing caches on internal boot drives owned by
+                <code>_assetcache</code>, with direct-read support for external
+                drives.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>Menu Bar &amp; Auto-Refresh</h3>
+              <p>
+                Stays quietly in the menu bar when the main window is closed,
+                supports silent Launch at Startup, and offers configurable
+                refresh intervals (15s, 30s, 1m, 5m, 15m, or Manual).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install Steps -->
+      <section id="install" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">Get Started</p>
+              <h2 class="section-title">Install in seconds</h2>
+              <p class="section-sub">
+                Universal Binary (Apple Silicon and Intel) for macOS 14 (Sonoma)
+                or later. Developer ID signed, notarized by Apple, and stapled
+                for offline Gatekeeper verification.
+              </p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="card">
+              <span class="step-num">1</span>
+              <h3>Download the DMG</h3>
+              <p>
+                Grab the latest notarized release from
+                <a
+                  href="https://github.com/p4cketw0lf/CacheServerInspector/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: var(--accent); font-weight: 600;"
+                  >GitHub Releases</a
+                >
+                (~3.5 MB, Universal Binary).
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="step-num">2</span>
+              <h3>Drag to Applications</h3>
+              <p>
+                Open <code>CacheServerInspector-1.0.0.dmg</code> and drag
+                <strong>CacheServerInspector.app</strong> into your
+                <code>/Applications</code> folder.
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="step-num">3</span>
+              <h3>Inspect Your Cache</h3>
+              <p>
+                Launch from <code>/Applications</code> to view live Content
+                Caching status and analytics immediately. Enable the optional
+                read-only helper only if your cache lives on an internal drive.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Section -->
+      <section id="privacy" class="section">
+        <div class="container">
+          <div class="privacy-box">
+            <div>
+              <p class="section-eyebrow">Privacy &amp; Safety</p>
+              <h2 class="section-title" style="margin-bottom: 12px;">
+                100% local, read-only inspection
+              </h2>
+              <p style="color: var(--text-secondary); margin: 0;">
+                All database queries, header inspection, and chart calculations
+                run locally on your Mac with zero analytics, zero telemetry, and
+                zero third-party tracking.
+              </p>
+            </div>
+
+            <ul class="checklist" style="margin: 0;">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Queries temporary copies of <code>Metrics.db</code> and
+                  <code>AssetInfo.db</code> so Apple's live service is never
+                  locked or modified.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Optional read-only HTTPS lookups to Apple's public
+                  <code>itunes.apple.com</code> and <code>gdmf.apple.com</code>
+                  endpoints resolve app icons and OS release details.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Resolved metadata is cached locally in
+                  <span class="code-chip">~/Library/Caches/CacheServerInspector/</span>
+                  to minimize network requests.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  The optional Privileged Helper verifies the app's code
+                  signature and Team ID over XPC and only reads the active
+                  Content Caching <code>DataPath</code>.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">FAQ</p>
+              <h2 class="section-title">Common questions</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Do I need to install the Privileged Helper?</summary>
+              <div class="faq-body">
+                Only if your Content Caching data is stored on the internal boot
+                drive (where macOS restricts the <code>Data</code> folder to the
+                <code>_assetcache</code> system user). If your cache lives on a
+                readable external drive, the app inspects cached items directly
+                without admin privileges.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does this work on both Apple Silicon and Intel Macs?</summary>
+              <div class="faq-body">
+                Yes. Official releases are shipped as a signed and notarized
+                Universal Binary supporting both Apple Silicon
+                (<code>arm64</code>) and Intel (<code>x86_64</code>) Macs on
+                macOS 14 or later.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why aren't my recent iPhone or Mac downloads showing up in the cache?</summary>
+              <div class="faq-body">
+                Apple devices match your Content Caching server by public IP and
+                local subnet. If a device is using a VPN, cellular data, iCloud
+                Private Relay, or a different Wi-Fi subnet, downloads will
+                bypass the cache. Testing with a fresh app install on the same
+                local Wi-Fi is the most reliable check.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What happens when I close the main window?</summary>
+              <div class="faq-body">
+                Closing the window keeps Content Caching Inspector running
+                quietly in your menu bar. You can also toggle
+                <strong>Launch at Startup</strong> in the sidebar, or choose
+                <strong>Quit</strong> (<code>Command-Q</code>) from the menu bar
+                to exit completely.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <span>© <span id="footer-year">2026</span> p4cketw0lf · Content Caching Inspector</span>
+          <div style="font-size: 12px; margin-top: 4px; opacity: 0.8;">
+            Apple, Mac, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries.
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="../../">All Apps</a>
+          <a href="../foliorun/">FolioRun</a>
+          <a href="../echohop/">EchoHop</a>
+          <a
+            href="https://github.com/p4cketw0lf/CacheServerInspector"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Repo</a
+          >
+          <a
+            href="https://github.com/p4cketw0lf/CacheServerInspector/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Releases</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../data/projects.js?v=3"></script>
+    <script src="../../assets/js/site.js?v=3"></script>
+  </body>
+</html>

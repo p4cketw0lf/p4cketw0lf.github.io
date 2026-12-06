@@ -111,9 +111,21 @@
             </a>
           </div>
         </div>
-        <a class="spotlight-shot" href="${app.pageUrl}" aria-label="View ${app.name} screenshots and details">
-          <img src="${app.previewImage || app.icon}" alt="${app.name} macOS app interface screenshot" />
-        </a>
+        ${
+          app.previewImage
+            ? `<a class="spotlight-shot" href="${app.pageUrl}" aria-label="View ${app.name} screenshots and details">
+          <img src="${app.previewImage}" alt="${app.name} macOS app interface screenshot" />
+        </a>`
+            : `<a class="card" href="${app.pageUrl}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:32px;background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border-strong);">
+          <img src="${app.icon}" alt="${app.name} app icon" style="width:112px;height:112px;border-radius:24px;" />
+          <div style="font-weight:700;font-size:16px;">${app.name}</div>
+          <div style="font-size:13.5px;color:var(--text-secondary);max-width:280px;">${app.tagline}</div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+            <span class="pill">${app.stack}</span>
+            <span class="pill">${app.downloadSize}</span>
+          </div>
+        </a>`
+        }
       </article>`
         )
         .join("");
