@@ -77,6 +77,7 @@ window.SITE_PROJECTS = [
   {
     id: "cache-inspector",
     name: "Content Caching Inspector",
+    shortName: "Inspector",
     tagline: "Monitor and inspect Apple's macOS Content Caching service.",
     summary:
       "A native macOS SwiftUI app that monitors Apple's Content Caching (AssetCache) service, visualizes 24h to 30d bandwidth and cache hit-rate metrics with Swift Charts, and safely inspects cached App Store apps, OS updates, system assets, and Aerials directly from disk.",

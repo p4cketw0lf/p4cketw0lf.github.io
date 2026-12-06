@@ -100,7 +100,7 @@
           </ul>
           <div class="spotlight-actions">
             <a class="btn btn-primary" href="${app.pageUrl}">
-              Explore ${app.name}
+              Explore ${app.shortName || app.name}
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <a class="btn btn-secondary" href="${app.dmgUrl}" data-release-dmg="${app.repo}">
