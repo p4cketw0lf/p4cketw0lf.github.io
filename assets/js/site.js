@@ -80,7 +80,6 @@
               <div class="app-meta-row">
                 <span class="pill pill-accent" data-release-version="${app.repo}">${app.version}</span>
                 <span class="pill">${app.platform}</span>
-                <span class="pill pill-mint">${app.signed}</span>
               </div>
             </div>
           </div>
