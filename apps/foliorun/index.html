@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FolioRun — Native macOS Folder Organizer</title>
+    <meta
+      name="description"
+      content="FolioRun is a native macOS SwiftUI app to organize files across folders by file type—one-time or scheduled—with Dry Run previews, Always Ignore rules, menu bar companion, and one-click Undo."
+    />
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">p4</span>
+          <span>p4cketw0lf</span>
+          <span class="brand-sep">/</span>
+          <span>FolioRun</span>
+        </a>
+
+        <nav class="nav-links" aria-label="FolioRun navigation">
+          <a class="nav-link" href="#preview">Preview</a>
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#install">Install</a>
+          <a class="nav-link" href="#privacy">Privacy</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle color theme"
+          ></button>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://github.com/p4cketw0lf/FolioRun/releases/download/v1.0.3/FolioRun.dmg"
+            data-release-dmg="p4cketw0lf/FolioRun"
+          >
+            Download DMG
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- App Hero -->
+      <section class="app-hero">
+        <div class="container">
+          <div class="app-hero-inner">
+            <img
+              class="app-hero-icon"
+              src="../../assets/images/foliorun-icon.png"
+              alt="FolioRun macOS app icon"
+            />
+            <h1>FolioRun</h1>
+            <p class="app-hero-sub">
+              Keep <code>Downloads</code>, <code>Desktop</code>, and custom
+              folders effortlessly tidy. Organize by file type on demand or on a
+              schedule—with Dry Run previews and one-click Undo.
+            </p>
+
+            <div class="app-hero-cta">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/p4cketw0lf/FolioRun/releases/download/v1.0.3/FolioRun.dmg"
+                data-release-dmg="p4cketw0lf/FolioRun"
+              >
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download FolioRun
+                <span data-release-version="p4cketw0lf/FolioRun">v1.0.3</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/p4cketw0lf/FolioRun"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/p4cketw0lf/FolioRun/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Release Notes
+              </a>
+            </div>
+
+            <div class="trust-strip">
+              <span class="pill">macOS 14+</span>
+              <span class="pill">Native SwiftUI</span>
+              <span class="pill pill-mint">Apple Signed &amp; Notarized</span>
+              <span class="pill">100% Local · Zero Tracking</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Screenshots & Interactive Preview -->
+      <section id="preview" class="section" style="padding-top: 12px;">
+        <div class="container">
+          <div class="showcase-window">
+            <div class="showcase-toolbar">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </span>
+                <strong style="font-size: 13px;">FolioRun.app</strong>
+              </div>
+
+              <div class="showcase-tabs" role="tablist" aria-label="FolioRun views">
+                <button
+                  class="showcase-tab active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-tab="organize"
+                >
+                  Organize
+                </button>
+                <button
+                  class="showcase-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-tab="schedule"
+                >
+                  Saved &amp; Scheduled
+                </button>
+                <button
+                  class="showcase-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-tab="history"
+                >
+                  History &amp; Undo
+                </button>
+              </div>
+
+              <span class="pill" style="font-size: 11.5px; padding: 3px 9px;">
+                macOS Screenshots
+              </span>
+            </div>
+
+            <div class="showcase-stage">
+              <!-- Tab 1: Real Organize Screenshot -->
+              <div id="panel-organize" class="tab-panel active" role="tabpanel">
+                <div
+                  class="shot-frame"
+                  data-lightbox="../../assets/images/screenshots/foliorun-organize.jpg"
+                  data-caption="Organize — Select multiple source folders, pick built-in or custom file-type presets, choose In-Place or Consolidate mode, and configure safety filters before running."
+                >
+                  <img
+                    src="../../assets/images/screenshots/foliorun-organize.jpg"
+                    alt="FolioRun Organize view showing Job Type, Source Folders, File Types & Suggested Folders, Destination Mode, and Safety & Filters"
+                  />
+                </div>
+                <div class="shot-caption">
+                  <span>
+                    <strong>Organize:</strong> Configure one-time or scheduled jobs across multiple folders with color-coded presets, custom extensions, and safety filters.
+                  </span>
+                  <span class="shot-zoom-hint">Click image to enlarge</span>
+                </div>
+              </div>
+
+              <!-- Tab 2: Real Saved & Scheduled Screenshot -->
+              <div id="panel-schedule" class="tab-panel" role="tabpanel">
+                <div
+                  class="shot-frame"
+                  data-lightbox="../../assets/images/screenshots/foliorun-schedule.png"
+                  data-caption="Saved & Scheduled Jobs — Manage recurring cleanups backed by a native macOS LaunchAgent background runner, toggle schedules, or trigger runs on demand."
+                >
+                  <img
+                    src="../../assets/images/screenshots/foliorun-schedule.png"
+                    alt="FolioRun Saved and Scheduled Jobs view showing macOS LaunchAgent Background Scheduler and scheduled Downloads Cleanup job"
+                  />
+                </div>
+                <div class="shot-caption">
+                  <span>
+                    <strong>Saved &amp; Scheduled Jobs:</strong> Manage recurring cleanups with the built-in macOS <code>LaunchAgent</code> background scheduler, run due jobs now, or edit schedules anytime.
+                  </span>
+                  <span class="shot-zoom-hint">Click image to enlarge</span>
+                </div>
+              </div>
+
+              <!-- Tab 3: Real History & Undo Screenshot -->
+              <div id="panel-history" class="tab-panel" role="tabpanel">
+                <div
+                  class="shot-frame"
+                  data-lightbox="../../assets/images/screenshots/foliorun-history.png"
+                  data-caption="History & Undo — Inspect every past organization run with timestamps and item counts, and restore any run back to its original locations in one click."
+                >
+                  <img
+                    src="../../assets/images/screenshots/foliorun-history.png"
+                    alt="FolioRun History and Undo view listing past Downloads Cleanup runs with one-click Undo Run buttons"
+                  />
+                </div>
+                <div class="shot-caption">
+                  <span>
+                    <strong>History &amp; Undo:</strong> Inspect every past run with timestamps and moved-item counts, and restore files back to their original paths with one click.
+                  </span>
+                  <span class="shot-zoom-hint">Click image to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">Capabilities</p>
+              <h2 class="section-title">Everything you need, nothing unexpected</h2>
+              <p class="section-sub">
+                Designed around predictable rules and explicit confirmation so
+                you always stay in control of your files.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3>Multi-Folder Selection</h3>
+              <p>
+                Organize <code>Downloads</code>, <code>Desktop</code>,
+                <code>Documents</code>, or any custom directories together in a
+                single job.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <h3>Smart Presets &amp; Custom Rules</h3>
+              <p>
+                Built-in categories for Installers, Mac Apps, Archives, Images,
+                Documents, Audio, Video, and Code—plus custom extensions.
+                Nothing is pre-selected by default.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <h3>Dry Run Preview &amp; Safety</h3>
+              <p>
+                Inspect every planned move and new folder before applying.
+                Includes collision strategies (Rename, Skip, Replace If Newer,
+                Trash Identical), minimum file age, and Always Ignore rules.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>One-Time &amp; Scheduled Jobs</h3>
+              <p>
+                Run an instant cleanup or automate on Interval, Daily, Weekly,
+                or Monthly schedules backed by a lightweight native macOS
+                <code>LaunchAgent</code>.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              </div>
+              <h3>History &amp; One-Click Undo</h3>
+              <p>
+                Every run records a full move log locally so you can restore
+                files back to their exact original locations in one click.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              </div>
+              <h3>Native macOS Polish</h3>
+              <p>
+                Built in Swift &amp; SwiftUI with an in-app User Guide, menu bar
+                companion, Launch at Login, and System / Light / Dark appearance
+                support.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install Steps -->
+      <section id="install" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">Get Started</p>
+              <h2 class="section-title">Install in seconds</h2>
+              <p class="section-sub">
+                Requires macOS 14 (Sonoma) or later. Official releases are
+                signed and notarized with Apple Developer ID.
+              </p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="card">
+              <span class="step-num">1</span>
+              <h3>Download FolioRun.dmg</h3>
+              <p>
+                Grab the latest notarized disk image from
+                <a
+                  href="https://github.com/p4cketw0lf/FolioRun/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: var(--accent); font-weight: 600;"
+                  >GitHub Releases</a
+                >
+                (~990 KB).
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="step-num">2</span>
+              <h3>Drag to Applications</h3>
+              <p>
+                Open <code>FolioRun.dmg</code> and drag
+                <strong>FolioRun.app</strong> into your
+                <code>/Applications</code> folder shortcut.
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="step-num">3</span>
+              <h3>Approve Folder Access</h3>
+              <p>
+                Launch FolioRun from <code>/Applications</code> and grant macOS
+                folder permission when prompted for <code>Downloads</code>,
+                <code>Desktop</code>, or <code>Documents</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Section -->
+      <section id="privacy" class="section">
+        <div class="container">
+          <div class="privacy-box">
+            <div>
+              <p class="section-eyebrow">Privacy Guarantee</p>
+              <h2 class="section-title" style="margin-bottom: 12px;">
+                100% local on your Mac
+              </h2>
+              <p style="color: var(--text-secondary); margin: 0;">
+                All file scanning, organizing, scheduling, and undo operations
+                happen strictly on your machine. Your filenames, folder paths,
+                custom presets, and run history never leave your Mac.
+              </p>
+            </div>
+
+            <ul class="checklist" style="margin: 0;">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Settings and history are stored locally in
+                  <span class="code-chip">~/Library/Application Support/FolioRun/</span>
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Zero accounts, zero analytics SDKs, zero ads, and zero
+                  telemetry.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Only one optional read-only HTTPS request to GitHub Releases
+                  when checking for updates.
+                </span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>
+                  Revoke folder access anytime in
+                  <strong>System Settings → Privacy &amp; Security → Files &amp; Folders</strong>.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-eyebrow">FAQ</p>
+              <h2 class="section-title">Common questions</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Will FolioRun move files before I check what it plans to do?</summary>
+              <div class="faq-body">
+                No. Nothing is pre-selected by default, and Dry Run Preview lets
+                you inspect every planned move and confirm new folder creation
+                before a single file is touched.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What happens if a browser is still downloading a file?</summary>
+              <div class="faq-body">
+                FolioRun automatically protects in-progress downloads such as
+                <code>.crdownload</code>, <code>.download</code>,
+                <code>.part</code>, and <code>.tmp</code> files so active
+                downloads are never interrupted.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I undo an organization run?</summary>
+              <div class="faq-body">
+                Yes. FolioRun keeps a local move log in its History tab and lets
+                you restore files back to their original paths with one click.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do scheduled background jobs work?</summary>
+              <div class="faq-body">
+                When you enable the Background Runner or Launch at Login,
+                FolioRun creates standard macOS <code>LaunchAgent</code> files
+                in <code>~/Library/LaunchAgents/</code> and logs in
+                <code>~/Library/Logs/FolioRun/</code>, which you can disable or
+                delete at any time.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="footer-year">2026</span> p4cketw0lf · FolioRun</span>
+        <div class="footer-links">
+          <a href="../../">All Apps</a>
+          <a
+            href="https://github.com/p4cketw0lf/FolioRun"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Repo</a
+          >
+          <a
+            href="https://github.com/p4cketw0lf/FolioRun/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Releases</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../data/projects.js"></script>
+    <script src="../../assets/js/site.js"></script>
+  </body>
+</html>
